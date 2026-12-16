@@ -1,0 +1,23 @@
+﻿{
+  "info": {
+    "name": "Library Management API",
+    "_postman_id": "f10b3f90-7b9a-4d7a-9b9a-2a0b0b000001",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "bookId", "value": "" },
+    { "key": "borrowId", "value": "" }
+  ],
+  "item": [
+    { "name": "Register Member", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/auth/register", "body": { "mode": "raw", "raw": "{\"name\":\"Ali\",\"email\":\"ali@example.com\",\"password\":\"Password123\"}" } } },
+    { "name": "Login", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/auth/login", "body": { "mode": "raw", "raw": "{\"email\":\"admin@library.com\",\"password\":\"Admin12345\"}" } } },
+    { "name": "List Books", "request": { "method": "GET", "url": "{{baseUrl}}/books?page=1&limit=10" } },
+    { "name": "Create Book", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/books", "body": { "mode": "raw", "raw": "{\"title\":\"Clean Code\",\"author\":\"Robert C. Martin\",\"category\":\"Programming\",\"totalCopies\":4}" } } },
+    { "name": "Borrow Book", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "url": "{{baseUrl}}/borrows", "body": { "mode": "raw", "raw": "{\"bookId\":\"{{bookId}}\"}" } } },
+    { "name": "Borrow History", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/borrows/history" } },
+    { "name": "Return Book", "request": { "method": "PATCH", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/borrows/{{borrowId}}/return" } },
+    { "name": "Overdue Books", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/borrows/overdue" } }
+  ]
+}

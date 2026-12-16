@@ -1,0 +1,11 @@
+﻿const router = require("express").Router();
+const c = require("../controllers/bookController");
+const { protect, authorize } = require("../middlewares/auth");
+const validate = require("../middlewares/validate");
+const { bookRules, idRule } = require("../validators");
+router.get("/", c.list);
+router.get("/:id", idRule, validate, c.getOne);
+router.post("/", protect, authorize("Admin", "Librarian"), bookRules, validate, c.create);
+router.patch("/:id", protect, authorize("Admin", "Librarian"), idRule, validate, c.update);
+router.delete("/:id", protect, authorize("Admin"), idRule, validate, c.remove);
+module.exports = router;
